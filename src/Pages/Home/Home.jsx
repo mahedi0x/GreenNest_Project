@@ -1,9 +1,10 @@
 import React from 'react';
+import Carousel from '../../Components/Carousel/Carousel';
 
 const Home = () => {
     return (
         <div>
-            <h2>This is Home Pages...</h2>
+            <Carousel></Carousel>
         </div>
     );
 };

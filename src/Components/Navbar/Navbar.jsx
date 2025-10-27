@@ -5,7 +5,7 @@ import "./Navbar.css"
 
 const Navbar = () => {
   return (
-    <nav className="bg-base-100 shadow-sm px-5">
+    <nav className="bg-base-100 shadow-sm px-5 sticky top-0 z-50">
       <div className="navbar max-w-9xl mx-auto">
         {/* Left Section - Logo */}
         <div className="navbar-start">
