@@ -13,7 +13,7 @@ const Footer = () => {
         {/* Brand and Description */}
         <div>
           <h2 className="text-2xl font-bold flex items-center gap-2">
-            <span className="text-green-400">🌱</span> gardyn
+            <span className="text-green-400">🌱</span> GreenNest
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-gray-300">
             Transform your outdoor space with our expert garden services! From design to
@@ -70,14 +70,14 @@ const Footer = () => {
           </p>
           <h4 className="text-lg font-semibold mb-2">Send a Message</h4>
           <p className="flex items-center gap-2 text-sm">
-            <MdEmail className="text-green-400 text-lg" /> contact@gardyn.com
+            <MdEmail className="text-green-400 text-lg" /> contact@GreenNest.com
           </p>
         </div>
       </div>
 
       {/* Bottom line */}
       <div className="border-t border-gray-600 mt-10 pt-6 text-center text-sm text-gray-400">
-        © {new Date().getFullYear()} Gardyn. All rights reserved.
+        © {new Date().getFullYear()} GreenNest. All rights reserved.
       </div>
     </footer>
   );

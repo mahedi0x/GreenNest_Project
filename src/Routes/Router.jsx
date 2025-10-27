@@ -4,6 +4,8 @@ import Plants from "../Pages/Plants/Plants";
 import MyProfile from "../Pages/MyProfile/MyProfile";
 import NotFoundPages from "../Pages/NotFoundPages/NotFoundPages";
 import HomeLayout from "../Layout/HomeLayout";
+import Login from "../Pages/Login/Login";
+import Register from "../Pages/Register/Register";
 
 const router = createBrowserRouter([
     {
@@ -15,12 +17,20 @@ const router = createBrowserRouter([
                 Component: Home,
             },
             {
-                path: "plants",
+                path: "/plants",
                 Component: Plants,
             },
             {
-                path: "myProfile",
+                path: "/myProfile",
                 Component: MyProfile
+            },
+            {
+                path: "/login",
+                Component: Login
+            },
+            {
+                path: "/register",
+                Component: Register
             },
             {
                 path: "/*",

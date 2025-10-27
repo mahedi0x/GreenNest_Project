@@ -5,13 +5,13 @@ import "./Navbar.css"
 
 const Navbar = () => {
   return (
-    <nav className="bg-base-100 shadow-sm px-5 sticky top-0 z-50">
+    <nav className="bg-base-100  px-5 sticky top-0 py-2 bg-white/30 backdrop-blur-md rounded-lg text-white z-10">
       <div className="navbar max-w-9xl mx-auto">
         {/* Left Section - Logo */}
         <div className="navbar-start">
           {/* Mobile Dropdown */}
           <div className="dropdown lg:hidden">
-            <button tabIndex={0} role="button" className="btn btn-ghost btn-circle">
+            <button tabIndex={0} role="button" className="btn btn-ghost text-[#2e4a33] btn-circle">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16"/>
               </svg>
@@ -41,7 +41,7 @@ const Navbar = () => {
           {/* Logo */}
           <NavLink to="/" className="flex items-center gap-2">
             <GiPalmTree className="md:text-3xl text-xl text-green-800" />
-            <span className="md:text-2xl text-xl font-bold text-black font-mono">PLANTOPIA</span>
+            <span className="md:text-2xl text-xl font-bold text-black font-mono">GreenNest</span>
           </NavLink>
         </div>
 
@@ -61,13 +61,15 @@ const Navbar = () => {
         </div>
 
         {/* Right Section - Buttons */}
-        <div className="navbar-end gap-3">
-          <Link className="log btn btn-outline border-green-700 text-green-800 hover:bg-green-700 hover:text-white">
+        <div className="button navbar-end gap-3">
+          <li>
+          <NavLink to="/login" className="sign btn btn-outline md:px-10 border-green-700 text-green-800">
             Log In
-          </Link>
-          <Link className="sign btn btn-outline border-green-700 text-green-800 hover:bg-green-700 hover:text-white">
+          </NavLink>
+          </li>
+          <NavLink to="/register" className="sign btn btn-outline md:px-10 border-green-700 text-green-800 ">
             Sign Up
-          </Link>
+          </NavLink>
         </div>
       </div>
     </nav>
