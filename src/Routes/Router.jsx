@@ -15,10 +15,12 @@ const router = createBrowserRouter([
             {
                 index: true,
                 Component: Home,
+                loader: ()=> fetch("/plants.json"),
             },
             {
                 path: "/plants",
                 Component: Plants,
+                loader: ()=> fetch("/plants.json"),
             },
             {
                 path: "/myProfile",

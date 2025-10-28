@@ -34,6 +34,7 @@ const Register = () => {
           <div className="text-center mb-4">
             <h2 className="text-3xl font-bold text-[#2e4a33]">
               Welcome GreenNest.
+              
             </h2>
             <p className="text-gray-600 my-2">
             Create Your GreenNest Account.

@@ -11,6 +11,9 @@ import 'swiper/css/pagination';
 import carousel_1 from "../../assets/Images/carousel_1.webp";
 import carousel_2 from "../../assets/Images/carousel_2.webp";
 import carousel_3 from "../../assets/Images/carousel_3.webp";
+import { GiTakeMyMoney } from 'react-icons/gi';
+import { CiDeliveryTruck } from 'react-icons/ci';
+import { PiHandshakeFill } from 'react-icons/pi';
 
 const Carousel = () => {
   return (
@@ -49,14 +52,17 @@ const Carousel = () => {
 
               {/* Feature Icons */}
               <div className="flex flex-wrap gap-4 mb-8">
-                <div className="bg-white shadow-md px-5 py-3 rounded-md text-center">
-                  <p className="text-[#2e4a33] font-semibold">Special Price</p>
+                <div className="bg-white flex shadow-md px-5 py-3 rounded-md text-center items-center justify-center">
+                <GiTakeMyMoney size={30} /> 
+                  <p className="text-[#2e4a33] font-semibold mx-1">Special Price</p>
                 </div>
-                <div className="bg-white shadow-md px-5 py-3 rounded-md text-center">
-                  <p className="text-[#2e4a33] font-semibold">Free Delivery</p>
+                <div className="bg-white flex shadow-md px-5 py-3 rounded-md text-center items-center justify-center">
+                <CiDeliveryTruck size={30} color='orange' className=''/>
+                  <p className="text-[#2e4a33] font-semibold mx-1">Free Delivery</p>
                 </div>
-                <div className="bg-white shadow-md px-5 py-3 rounded-md text-center">
-                  <p className="text-[#2e4a33] font-semibold">Guarantee</p>
+                <div className="bg-white flex shadow-md px-5 py-3 rounded-md text-center items-center justify-center">
+                <PiHandshakeFill size={30} color='#016B61' className=''/>
+                  <p className="text-[#2e4a33] font-semibold mx-1">Guarantee</p>
                 </div>
               </div>
 
@@ -104,14 +110,17 @@ const Carousel = () => {
               </p>
 
               <div className="flex flex-wrap gap-4 mb-8">
-                <div className="bg-white shadow-md px-5 py-3 rounded-md text-center">
-                  <p className="text-[#2e4a33] font-semibold">Special Price</p>
+                <div className="bg-white flex shadow-md px-5 py-3 rounded-md text-center items-center justify-center">
+                <GiTakeMyMoney size={30} /> 
+                  <p className="text-[#2e4a33] font-semibold mx-1">Special Price</p>
                 </div>
-                <div className="bg-white shadow-md px-5 py-3 rounded-md text-center">
-                  <p className="text-[#2e4a33] font-semibold">Free Delivery</p>
+                <div className="bg-white flex shadow-md px-5 py-3 rounded-md text-center items-center justify-center">
+                <CiDeliveryTruck size={30} color='orange' className=''/>
+                  <p className="text-[#2e4a33] font-semibold mx-1">Free Delivery</p>
                 </div>
-                <div className="bg-white shadow-md px-5 py-3 rounded-md text-center">
-                  <p className="text-[#2e4a33] font-semibold">Guarantee</p>
+                <div className="bg-white flex shadow-md px-5 py-3 rounded-md text-center items-center justify-center">
+                <PiHandshakeFill size={30} color='#016B61' className=''/>
+                  <p className="text-[#2e4a33] font-semibold mx-1">Guarantee</p>
                 </div>
               </div>
 
@@ -156,14 +165,17 @@ const Carousel = () => {
               </p>
 
               <div className="flex flex-wrap gap-4 mb-8">
-                <div className="bg-white shadow-md px-5 py-3 rounded-md text-center">
-                  <p className="text-[#2e4a33] font-semibold">Special Price</p>
+                <div className="bg-white flex shadow-md px-5 py-3 rounded-md text-center items-center justify-center">
+                <GiTakeMyMoney size={30} /> 
+                  <p className="text-[#2e4a33] font-semibold mx-1">Special Price</p>
                 </div>
-                <div className="bg-white shadow-md px-5 py-3 rounded-md text-center">
-                  <p className="text-[#2e4a33] font-semibold">Free Delivery</p>
+                <div className="bg-white flex shadow-md px-5 py-3 rounded-md text-center items-center justify-center">
+                <CiDeliveryTruck size={30} color='orange' className=''/>
+                  <p className="text-[#2e4a33] font-semibold mx-1">Free Delivery</p>
                 </div>
-                <div className="bg-white shadow-md px-5 py-3 rounded-md text-center">
-                  <p className="text-[#2e4a33] font-semibold">Guarantee</p>
+                <div className="bg-white flex shadow-md px-5 py-3 rounded-md text-center items-center justify-center">
+                <PiHandshakeFill size={30} color='#016B61' className=''/>
+                  <p className="text-[#2e4a33] font-semibold mx-1">Guarantee</p>
                 </div>
               </div>
 
