@@ -1,9 +1,26 @@
-import React from 'react';
+import React, { use } from 'react';
 import { GiPalmTree } from 'react-icons/gi';
 import { Link, NavLink } from 'react-router';
 import "./Navbar.css"
+import { AuthContext } from '../../Provider/AuthProvider/AuthProvider';
+// import userIcon from "../../assets/icon/user.json"
+import Lottie from 'lottie-react';
 
 const Navbar = () => {
+  const {user, SignOutUser} = use(AuthContext)
+  // console.log(user);
+
+  const handleSignOut = () =>{
+      SignOutUser()
+      .then(() =>{
+          alert("LogOut Successfully..")
+      })
+      .catch(error =>{
+          console.log(error.message);
+      })
+  }
+
+
   return (
     <nav className="px-5 sticky top-0 py-1 bg-white/30 backdrop-blur-md rounded-lg text-white z-10">
       <div className="navbar max-w-9xl mx-auto">
@@ -55,21 +72,45 @@ const Navbar = () => {
               <NavLink to="/plants" className='text-lg font-semibold mx-3 text-[#2e4a33] font-mono' >PLANTS</NavLink>
             </li>
             <li>
-              <NavLink to="/myProfile" className='text-lg font-semibold mx-3 text-[#2e4a33] font-mono'>PROFILE</NavLink>
+              <NavLink to="/myProfile" className='text-lg font-semibold mx-3 text-[#2e4a33] font-mono'>PROFILE </NavLink>
             </li>
           </ul>
         </div>
 
         {/* Right Section - Buttons */}
         <div className="button navbar-end gap-3">
-          <li>
-          <NavLink to="/login" className="sign btn btn-outline md:px-10 border-green-700 text-green-800 hover:bg-[#2e4a33] hover:text-white">
+          {/* <li> */}
+          {/* <NavLink to="/login" className="sign btn btn-outline md:px-10 border-green-700 text-green-800 hover:bg-[#2e4a33] hover:text-white">
             Log In
-          </NavLink>
-          </li>
-          <NavLink to="/register" className="sign btn btn-outline md:px-10 border-green-700 text-green-800 hover:bg-[#2e4a33] hover:text-white">
-            Sign Up
-          </NavLink>
+          </NavLink> */}
+          
+
+          <div className="tooltip tooltip-bottom" data-tip={user ? user.displayName : "Guest User"}>
+          {
+            user ? <img className="w-12 h-12 object-cover rounded-full border-2 border-black" src={user?.photoURL} alt="User Profile"/> : " "
+          }  
+         </div>
+
+
+
+          {/* {
+              user ? <img className='w-12 h-12 object-cover rounded-full border-2 border-black ' src={user?.photoURL} title={`${user ? user.displayName : "Guest User"}`} /> :" "
+              // <Lottie animationData={userIcon} loop={true} className='w-[25px] border-2 rounded-4xl border rounded-4xl'/> 
+            } */}
+
+          {
+            user ? 
+            <button onClick={handleSignOut} className='sign btn btn-outline md:px-5 border-green-700 text-green-800 hover:bg-red-400 hover:text-white'>LogOut</button>
+            : 
+            <div className="">
+              <Link to="/login" className='sign btn btn-outline md:px-10 border-green-700 text-green-800 hover:bg-[#2e4a33] hover:text-white cursor-pointer mx-3'>Login</Link>
+              <NavLink to="/register" className="sign btn btn-outline md:px-10 border-green-700 text-green-800 hover:bg-[#2e4a33] hover:text-white">
+              Sign Up
+            </NavLink>
+            </div>
+           }
+          {/* </li> */}
+          
         </div>
       </div>
     </nav>

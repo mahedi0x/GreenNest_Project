@@ -1,20 +1,36 @@
-import React, { useState } from 'react';
+import React, { use, useState } from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import { IoEyeOff, IoEyeOutline } from 'react-icons/io5';
-import { Link } from 'react-router';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router';
+import { AuthContext } from '../../Provider/AuthProvider/AuthProvider';
   
 const Login = () => {
     const [showPassword, setShowPassword] = useState(false);
+    const [error, setError] = useState("");
+
+    const {signInUser} = use(AuthContext);
+    const navigate = useNavigate();
+    const location = useLocation();
   
-    // Handle form submission
-    const handleLogin = (e) => {
+
+    const handleLoginWithEmailPassword = (e) =>{
       e.preventDefault();
       const form = e.target;
       const email = form.email.value;
       const password = form.password.value;
-      console.log(email, password)
+      // console.log(email, password);
 
-    };
+      signInUser(email,password)
+      .then(result =>{
+          console.log(result.user);
+          form.reset();
+          navigate(`${location.state ? location.state : "/"}`);
+      })
+      .catch(error =>{
+          const errorCode = error.code;
+          setError(errorCode); 
+      })
+  }
   
     // Handle Google Sign-In
     const handleGoogleSignIn = () => {
@@ -41,7 +57,7 @@ const Login = () => {
           </div>
   
           {/* Login Form */}
-          <form onSubmit={handleLogin}>
+          <form onSubmit={handleLoginWithEmailPassword}>
             {/* Email Input */}
             <div className="mb-4">
               <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
@@ -95,6 +111,11 @@ const Login = () => {
             >
               Login
             </button>
+
+            {/* Error message showing */}
+            <div className="text-center mt-6">
+              <p className="text-sm text-red-600 font-semibold">{error && <p>{error}</p>}</p>
+            </div>
           </form>
   
           {/* "OR" Divider */}
@@ -117,7 +138,7 @@ const Login = () => {
           {/* Sign up Link */}
           <p className="text-center text-sm text-gray-600 mt-4">
             Allready have an account? Please{' '}
-            <Link to='/register' a href="#" className="text-[#2e4a33] font-semibold hover:underline">
+            <Link to='/register' href="#" className="text-[#2e4a33] font-semibold hover:underline">
               Register
             </Link>
           </p>

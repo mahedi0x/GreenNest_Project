@@ -7,6 +7,7 @@ import HomeLayout from "../Layout/HomeLayout";
 import Login from "../Pages/Login/Login";
 import Register from "../Pages/Register/Register";
 import PlantDetails from "../Components/PlantDetails/PlantDetails";
+import PrivateRoute from "../Provider/PrivateRoute/PrivateRoute";
 
 const router = createBrowserRouter([
     {
@@ -25,7 +26,10 @@ const router = createBrowserRouter([
             },
             {
                 path: "/plantDetails/:id",
-                Component: PlantDetails,
+                element: 
+                <PrivateRoute>
+                    <PlantDetails/>,
+                </PrivateRoute>,
                 loader: ()=> fetch("/plants.json"),
                 
             },

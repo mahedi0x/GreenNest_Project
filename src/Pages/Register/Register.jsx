@@ -1,24 +1,54 @@
-import React, { useState } from 'react';
+import React, { use, useState } from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import { IoEyeOff, IoEyeOutline } from 'react-icons/io5';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
+import { AuthContext } from '../../Provider/AuthProvider/AuthProvider';
   
 const Register = () => {
+    const {createUser, setUser, updateUser} = use(AuthContext);
     const [showPassword, setShowPassword] = useState(false);
+
+    const navigate = useNavigate();
   
-    // Handle form submission
-    const handleLogin = (e) => {
+
+    const handleRegisterWithEmailPassword = (e) => {
       e.preventDefault();
-      const form = e.target;
-      const email = form.email.value;
-      const password = form.password.value;
-      console.log(email, password)
+        const form = e.target;
+        const name = form.name.value;
+        const photo = form.photo.value;
+        const email = form.email.value;
+        const password = form.password.value;
+
+        console.log(name, photo, email, password);
+
+        createUser(email, password)
+        .then((result) =>{
+            const user = result.user;
+            form.reset();
+            updateUser({ displayName: name, photoURL: photo })
+            .then(() =>{
+                setUser({...user, displayName: name, photoURL:photo});
+                navigate("/");
+            })
+            .catch((error) =>{
+                console.log(error);
+                setUser(user);
+            });
+        })
+        .catch((error) =>{
+            const errorCode = error.code;
+            const errorMessage = error.message;
+            // alert(errorMessage, errorCode);
+            console.log(errorCode, errorMessage);
+        });
 
     };
   
-    // Handle Google Sign-In
+
+
+  
     const handleGoogleSignIn = () => {
-      console.log('Redirecting to Google Sign-in...');
+      console.log('Google Sign-in...');
     };
   
 
@@ -42,7 +72,7 @@ const Register = () => {
           </div>
   
           {/* Login Form */}
-          <form onSubmit={handleLogin}>
+          <form onSubmit={handleRegisterWithEmailPassword}>
             {/* Email Input */}
             <div className="mb-4">
               <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">

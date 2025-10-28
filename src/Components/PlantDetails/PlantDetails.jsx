@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { FaShoppingCart, FaStar } from 'react-icons/fa';
+import { FaRegCircleCheck } from 'react-icons/fa6';
 import { useLoaderData, useParams } from 'react-router';
 const PlantDetails = () => {
     const [plant, setPlant] = useState({});
@@ -59,11 +60,11 @@ const PlantDetails = () => {
 
                <div className="">
                <span
-                className={`text-sm font-medium ${
+                className={`text-sm font-medium flex items-center justify-center gap-2 ${
                   availableStock > 0 ? "text-green-600" : "text-red-500"
                 }`}
               >
-                {availableStock > 0 ? "In Stock" : "Out of Stock"}
+                <FaRegCircleCheck size={15}/> {availableStock > 0 ? "In Stock" : "Out of Stock"}
               </span>
                </div>
               </div>
