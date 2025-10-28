@@ -33,7 +33,7 @@ const Plants = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 2xl:grid-cols-4 gap-10 py-10 container mx-auto">
             {
-                data.slice(0,6).map(plantData => <PlantCard plantData={plantData}></PlantCard>)
+                data.map(plantData => <PlantCard plantData={plantData}></PlantCard>)
             }
         </div>
      
