@@ -3,9 +3,10 @@ import { FcGoogle } from 'react-icons/fc';
 import { IoEyeOff, IoEyeOutline } from 'react-icons/io5';
 import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../../Provider/AuthProvider/AuthProvider';
+
   
 const Register = () => {
-    const {createUser, setUser, updateUser} = use(AuthContext);
+    const {createUser, setUser, updateUser, createUserByGoogle, registerToast} = use(AuthContext);
     const [showPassword, setShowPassword] = useState(false);
 
     const navigate = useNavigate();
@@ -25,10 +26,12 @@ const Register = () => {
         .then((result) =>{
             const user = result.user;
             form.reset();
+            registerToast();
+            navigate("/");
             updateUser({ displayName: name, photoURL: photo })
             .then(() =>{
                 setUser({...user, displayName: name, photoURL:photo});
-                navigate("/");
+                // navigate("/");
             })
             .catch((error) =>{
                 console.log(error);
@@ -38,7 +41,6 @@ const Register = () => {
         .catch((error) =>{
             const errorCode = error.code;
             const errorMessage = error.message;
-            // alert(errorMessage, errorCode);
             console.log(errorCode, errorMessage);
         });
 
@@ -48,6 +50,14 @@ const Register = () => {
 
   
     const handleGoogleSignIn = () => {
+      createUserByGoogle()
+      .then(result =>{
+        console.log(result.user);
+        navigate("/");
+      })
+      .catch(error =>{
+        console.log(error.message);
+      })
       console.log('Google Sign-in...');
     };
   

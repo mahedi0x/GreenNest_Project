@@ -3,6 +3,8 @@ import Carousel from '../../Components/Carousel/Carousel';
 import PlantCareTips from '../../Components/PlantCareTips/PlantCareTips';
 import { useLoaderData } from 'react-router';
 import PlantCard from '../../Components/PlantCard/PlantCard';
+import HousePlant from '../../Components/HousePlant/HousePlant';
+import HomeFourCard from '../../Components/HomeFourCard/HomeFourCard';
 
 const Home = () => {
     const data = useLoaderData();
@@ -23,6 +25,9 @@ const Home = () => {
                 data.slice(0,6).map(plantData => <PlantCard plantData={plantData}></PlantCard>)
             }
             </div>
+
+            <HousePlant></HousePlant>
+            <HomeFourCard></HomeFourCard>
         </div>
     );
 };

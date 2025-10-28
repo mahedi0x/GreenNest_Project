@@ -5,15 +5,17 @@ import "./Navbar.css"
 import { AuthContext } from '../../Provider/AuthProvider/AuthProvider';
 // import userIcon from "../../assets/icon/user.json"
 import Lottie from 'lottie-react';
+import Swal from 'sweetalert2';
 
 const Navbar = () => {
-  const {user, SignOutUser} = use(AuthContext)
+  const {user, SignOutUser, logOutToast} = use(AuthContext)
   // console.log(user);
 
   const handleSignOut = () =>{
+     
       SignOutUser()
       .then(() =>{
-          alert("LogOut Successfully..")
+        logOutToast();
       })
       .catch(error =>{
           console.log(error.message);
@@ -85,18 +87,11 @@ const Navbar = () => {
           </NavLink> */}
           
 
-          <div className="tooltip tooltip-bottom" data-tip={user ? user.displayName : "Guest User"}>
+          <div className="tooltip tooltip-bottom" data-tip={user ? user.email : "Guest User"}>
           {
             user ? <img className="w-12 h-12 object-cover rounded-full border-2 border-black" src={user?.photoURL} alt="User Profile"/> : " "
           }  
          </div>
-
-
-
-          {/* {
-              user ? <img className='w-12 h-12 object-cover rounded-full border-2 border-black ' src={user?.photoURL} title={`${user ? user.displayName : "Guest User"}`} /> :" "
-              // <Lottie animationData={userIcon} loop={true} className='w-[25px] border-2 rounded-4xl border rounded-4xl'/> 
-            } */}
 
           {
             user ? 

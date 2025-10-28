@@ -1,16 +1,19 @@
-import React, { use, useState } from 'react';
+import React, { use, useRef, useState } from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import { IoEyeOff, IoEyeOutline } from 'react-icons/io5';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../../Provider/AuthProvider/AuthProvider';
+import { Bounce, toast, ToastContainer } from 'react-toastify';
+
   
 const Login = () => {
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState("");
 
-    const {signInUser} = use(AuthContext);
+    const {signInUser,forgotPassword, createUserByGoogle, loginToast} = use(AuthContext);
     const navigate = useNavigate();
     const location = useLocation();
+    const emailRef = useRef(null);
   
 
     const handleLoginWithEmailPassword = (e) =>{
@@ -24,19 +27,43 @@ const Login = () => {
       .then(result =>{
           console.log(result.user);
           form.reset();
+          loginToast();
           navigate(`${location.state ? location.state : "/"}`);
       })
       .catch(error =>{
-          const errorCode = error.code;
+          const errorCode = error.message;
           setError(errorCode); 
+          toast.error(`${error}`);
+
       })
   }
   
     // Handle Google Sign-In
     const handleGoogleSignIn = () => {
-      console.log('Redirecting to Google Sign-in...');
+      createUserByGoogle()
+      .then(result =>{
+        console.log(result.user);
+        navigate(`${location.state ? location.state : "/"}`);
+      })
+      .catch(error =>{
+        console.log(error.message);
+      })
+      console.log('Google Sign-in...');
     };
-  
+
+    const handleForgetPass = () =>{
+      const email = emailRef.current.value;
+      forgotPassword(email)
+      .then(result =>{
+          console.log(result);
+          toast.success("Password reset email sent!");
+      })
+      .catch(() =>{
+          // console.log(error);
+          toast.error("Failed to send Password reset email!");
+      })
+  }
+  // <ToastContainer />
 
     const togglePasswordVisibility = () => {
       setShowPassword(!showPassword);
@@ -66,12 +93,16 @@ const Login = () => {
               <input
                 type="email"
                 id="email"
+                ref={emailRef}
                 name='email'
                 placeholder="Enter your email"
                 required
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2e4a33] focus:border-transparent"
               />
             </div>
+
+            <ToastContainer position="top-center" autoClose={5000} hideProgressBar={false} newestOnTop={false} closeOnClick={false} rtl={false} pauseOnFocusLoss draggable pauseOnHover theme="light" transition={Bounce} />
+
   
             {/* Password Input */}
             <div className="mb-4">
@@ -99,9 +130,10 @@ const Login = () => {
   
             {/* Forgot Password Link */}
             <div className="text-right mb-6">
-              <a href="#" className="text-sm text-[#3b5533] hover:underline">
+            <div onClick={handleForgetPass}><a className="text-sm text-[#3b5533] hover:underline cursor-pointer">Forgot password?</a></div>
+              {/* <a  href="#" className="text-sm text-[#3b5533] hover:underline">
                 Forgot Password?
-              </a>
+              </a> */}
             </div>
   
             {/* Login Button */}
@@ -113,9 +145,9 @@ const Login = () => {
             </button>
 
             {/* Error message showing */}
-            <div className="text-center mt-6">
+            {/* <div className="text-center mt-6">
               <p className="text-sm text-red-600 font-semibold">{error && <p>{error}</p>}</p>
-            </div>
+            </div> */}
           </form>
   
           {/* "OR" Divider */}

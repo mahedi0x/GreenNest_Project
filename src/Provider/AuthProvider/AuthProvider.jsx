@@ -1,11 +1,14 @@
 import { createContext, useEffect, useState } from "react";
-import { createUserWithEmailAndPassword, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, updateProfile } from "firebase/auth";
+import { createUserWithEmailAndPassword, getAuth, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
 import app from "../../firebase/firebase.config";
-
+import { GoogleAuthProvider } from "firebase/auth";
+import Swal from 'sweetalert2';
 
 export const AuthContext = createContext();
-
 const auth = getAuth(app);
+
+
+const provider = new GoogleAuthProvider();
 
 const AuthProvider = ({children}) => {
     const [user, setUser] = useState(null);
@@ -24,6 +27,13 @@ const AuthProvider = ({children}) => {
     const signInUser = (email, password) =>{
         setLoading(true);
         return signInWithEmailAndPassword(auth, email, password);
+    }
+    const forgotPassword = (email) =>{
+       return sendPasswordResetEmail(auth, email);
+    }
+
+    const createUserByGoogle = () =>{
+        return signInWithPopup(auth, provider);
     }
 
     const updateUser = (updatedData) =>{
@@ -44,16 +54,47 @@ const AuthProvider = ({children}) => {
         }
     }, []);
 
+    const loginToast = () =>{
+        Swal.fire({
+        title: "Login Successful!",
+        text: `Welcome back! ${user?.displayName}`,
+        icon: "success",
+        confirmButtonText: "Continue",
+        });
+    };
+    const registerToast = () =>{
+        Swal.fire({
+        title: "Register Successfully Complete!",
+        text: `Thank You ! `,
+        icon: "success",
+        confirmButtonText: "Continue",
+        });
+    }
+
+    const logOutToast = () =>{
+        Swal.fire({
+        title: "Log Out Successful!",
+        text: `Thank You!`,
+        icon: "success",
+        confirmButtonText: "Continue",
+        });
+    }
+
 
    const authData = {
     createUser,
     signInUser,
+    forgotPassword,
+    createUserByGoogle,
     SignOutUser,
     updateUser,
     user,
     setUser,
     loading,
     setLoading,
+    loginToast,
+    registerToast,
+    logOutToast
    };
 
     return <AuthContext value={authData}>

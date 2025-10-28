@@ -1,9 +1,17 @@
-import React from 'react';
+import React, { use } from 'react';
 import { useLoaderData } from 'react-router';
 import PlantCard from '../../Components/PlantCard/PlantCard';
+import Loading from '../../Components/Loading/Loading';
+import { AuthContext } from '../../Provider/AuthProvider/AuthProvider';
 
 const Plants = () => {
     const data = useLoaderData();
+    const { loading } = use(AuthContext)
+    // const location = useLocation();
+
+    if(loading){
+        return <Loading></Loading>
+    }
 
     return (
         <div className="">
