@@ -6,8 +6,6 @@ import { AuthContext } from '../../Provider/AuthProvider/AuthProvider';
 
 const Navbar = () => {
   const {user, SignOutUser, logOutToast} = use(AuthContext)
-  // console.log(user);
-
   const handleSignOut = () =>{
      
       SignOutUser()

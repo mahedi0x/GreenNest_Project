@@ -24,8 +24,7 @@ const PlantDetails = () => {
         availableStock,
         image,
       } = plant;
-    // console.log(id);
-    // console.log(plant);
+
 
 
     const addToCart = () =>{
@@ -34,7 +33,6 @@ const PlantDetails = () => {
     const handleBookConsultation = (e) =>{
         e.preventDefault();
         const name = nameRef.current.value;
-        // console.log(name);
         BookConsultation(name);
         e.target.reset();
     }
@@ -73,7 +71,7 @@ const PlantDetails = () => {
                   />
                 ))}
                 <span className="ml-2 text-sm text-gray-500">
-                  ({rating} rating)
+                  ({rating} )
                 </span>
                 </div>
 
@@ -83,14 +81,14 @@ const PlantDetails = () => {
                   availableStock > 0 ? "text-green-600" : "text-red-500"
                 }`}
               >
-                <FaRegCircleCheck size={15}/> {availableStock > 0 ? "In Stock" : "Out of Stock"}
+                <FaRegCircleCheck size={15}/> {availableStock > 0 ?  <span>In Stock {availableStock} Plant</span> : "Out of Stock"}
               </span>
                </div>
               </div>
             </div>
     
             {/* Price and Stock */}
-            <div className="flex items-center justify-between pt-5">
+            <div className="flex items-center justify-between pt-8">
               <p className="text-3xl font-semibold text-gray-900">${price}.00</p>
               
 

@@ -24,7 +24,7 @@ const HousePlant = () => {
 
           <div className="p-8">
             <p className="text-sm text-gray-500 mb-2">New Collection 2025</p>
-            <h1 className="text-5xl font-bold mb-6">House Shape Plant</h1>
+            <h1 className="text-5xl font-bold mb-6 text-green-800">House Shape Plant</h1>
             <p className="text-gray-600 leading-relaxed mb-8">
               Lorem Ipsum is simply dummy text of the printing and typesetting
               industry. Lorem Ipsum been the industry's standard dummy text ever

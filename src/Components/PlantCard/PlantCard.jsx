@@ -3,10 +3,7 @@ import { IoStar } from 'react-icons/io5';
 import { NavLink} from 'react-router';
 
 const PlantCard = ({plantData}) => {
-    // const {id} = useParams();
-    // console.log(id);
-    // console.log(plantData);
-    const {plantId, plantName, price, rating, image } = plantData;
+   const {plantId, plantName, price, rating, image } = plantData;
     return (
     
      <div className="max-w-sm w-full bg-white rounded-lg border border-gray-200 shadow-md overflow-hidden font-sans mx-auto hover:bg-gray-50 mb-10">

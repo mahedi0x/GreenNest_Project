@@ -12,11 +12,8 @@ const provider = new GoogleAuthProvider();
 
 const AuthProvider = ({children}) => {
     const [user, setUser] = useState(null);
+    const [email, setEmail] = useState("");
     const [loading, setLoading] = useState(true);
-
-    console.log(user);
-
-
 
 
     const createUser = (email, password) =>{
@@ -58,11 +55,15 @@ const AuthProvider = ({children}) => {
 
     const loginToast = () =>{
         Swal.fire({
-        title: "Login Successful!",
-        text: `Welcome back! ${user?.displayName}`,
-        icon: "success",
-        confirmButtonText: "Continue",
-        });
+            title: "Login Successful! 🎉",
+            text: "Welcome back!",
+            icon: "success",
+            confirmButtonText: "Continue",
+            customClass: {
+                // Updated classes:
+                confirmButton: "bg-green-700 text-white font-semibold hover:bg-green-800",
+              },
+        });          
     };
     const registerToast = () =>{
         Swal.fire({
@@ -105,7 +106,9 @@ const AuthProvider = ({children}) => {
     loginToast,
     registerToast,
     logOutToast,
-    BookConsultation
+    BookConsultation,
+    email, 
+    setEmail
    };
 
     return <AuthContext value={authData}>

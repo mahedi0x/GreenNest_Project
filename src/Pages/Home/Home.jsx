@@ -5,10 +5,11 @@ import { useLoaderData } from 'react-router';
 import PlantCard from '../../Components/PlantCard/PlantCard';
 import HousePlant from '../../Components/HousePlant/HousePlant';
 import HomeFourCard from '../../Components/HomeFourCard/HomeFourCard';
+import PlantOfTheWeek from '../../Components/PlantOfTheWeek/PlantOfTheWeek';
+import GreenExperts from '../../Components/GreenExperts/GreenExperts';
 
 const Home = () => {
     const data = useLoaderData();
-    // console.log(data)
     return (
         <div>
             <Carousel></Carousel>
@@ -28,6 +29,8 @@ const Home = () => {
             </div>
 
             <HousePlant></HousePlant>
+            <PlantOfTheWeek></PlantOfTheWeek>
+            <GreenExperts></GreenExperts>
             
         </div>
     );

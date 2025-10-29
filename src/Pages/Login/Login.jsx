@@ -9,20 +9,16 @@ const Login = () => {
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState("");
 
-    const {signInUser,forgotPassword, createUserByGoogle, loginToast} = use(AuthContext);
+    const {signInUser, createUserByGoogle, loginToast, email, setEmail} = use(AuthContext);
+
     const navigate = useNavigate();
     const location = useLocation();
-    const emailRef = useRef(null);
-  
-
-  
 
     const handleLoginWithEmailPassword = (e) =>{
       e.preventDefault();
       const form = e.target;
       const email = form.email.value;
       const password = form.password.value;
-      // console.log(email, password);
 
 
 
@@ -51,22 +47,15 @@ const Login = () => {
       .catch(error =>{
         console.log(error.message);
       })
-      console.log('Google Sign-in...');
     };
 
+
+
     const handleForgetPass = () =>{
-      const email = emailRef.current.value;
-      forgotPassword(email)
-      .then(result =>{
-          console.log(result);
-          toast.success("Password reset email sent!");
-      })
-      .catch(() =>{
-          // console.log(error);
-          toast.error("Failed to send Password reset email!");
-      })
+      navigate("/forgotPassword")
+
+
   }
-  // <ToastContainer />
 
     const togglePasswordVisibility = () => {
       setShowPassword(!showPassword);
@@ -96,7 +85,7 @@ const Login = () => {
               <input
                 type="email"
                 id="email"
-                ref={emailRef}
+                onChange={(e) => setEmail(e.target.value)}
                 name='email'
                 placeholder="Enter your email"
                 required

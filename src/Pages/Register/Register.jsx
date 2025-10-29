@@ -24,7 +24,6 @@ const Register = () => {
         const email = form.email.value;
         const password = form.password.value;
 
-        console.log(name, photo, email, password);
         if (!passwordRegex.test(password)) {
           Swal.fire({
             icon: "error",
@@ -70,7 +69,6 @@ const Register = () => {
       .catch(error =>{
         console.log(error.message);
       })
-      console.log('Google Sign-in...');
     };
   
 
