@@ -6,12 +6,12 @@ const PlantCard = ({plantData}) => {
    const {plantId, plantName, price, rating, image } = plantData;
     return (
     
-     <div className="max-w-sm w-full bg-white rounded-lg border border-gray-200 shadow-md overflow-hidden font-sans mx-auto hover:bg-gray-50 mb-10">
+     <div className="max-w-sm w-full bg-white rounded-lg border border-gray-200 shadow-md overflow-hidden font-sans mx-auto hover:bg-gray-50 mb-10 ms-2 me-3">
       
         {/* Image Container */}
         <div className="relative py-10">
           <img
-            className="w-full h-74 object-cover p-3 rounded-2xl"
+            className="w-full h-70 object-cover p-3 rounded-2xl"
             src={image}
             alt={plantName}
           />

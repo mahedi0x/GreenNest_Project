@@ -19,7 +19,7 @@ const Navbar = () => {
 
 
   return (
-    <nav className="px-5 sticky top-0 bg-white/30 backdrop-blur-md rounded-lg text-white z-10">
+    <nav className="md:px-5 sticky top-0 bg-white/30 backdrop-blur-md rounded-lg text-white z-10">
       <div className="navbar max-w-9xl mx-auto">
       
         <div className="navbar-start">
@@ -53,8 +53,8 @@ const Navbar = () => {
 
           {/* Logo */}
           <NavLink to="/" className="flex items-center gap-2">
-            <GiPalmTree className="md:text-3xl text-xl text-green-800" />
-            <span className="md:text-2xl text-xl font-bold text-black font-mono">GreenNest</span>
+            <GiPalmTree className="md:text-3xl text-base text-green-800" />
+            <span className="md:text-2xl text-base font-bold text-black font-mono">GreenNest</span>
           </NavLink>
         </div>
 

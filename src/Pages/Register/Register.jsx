@@ -78,7 +78,7 @@ const Register = () => {
   
     return (
       <div className="flex items-center justify-center min-h-screen bg-gray-100 font-sans py-20">
-        <div className="bg-white p-4 sm:p-10 rounded-xl shadow-lg w-full max-w-md ">
+        <div className="bg-white p-4 sm:p-10 rounded-xl shadow-lg w-full max-w-md mx-3">
           
           {/* Header */}
           <div className="text-center mb-4">

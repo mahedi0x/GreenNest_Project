@@ -39,7 +39,7 @@ const ForgotPassword = () => {
         <h2 className="text-3xl font-bold text-center text-[#2e4a33] mb-4">
           Forgot Password
         </h2>
-        <p className="text-center font-sm mb-5 text-orange-600">Enter your Registered email address.</p>
+        <p className="text-center font-sm mb-5 text-green-600">Enter your Varified  email address.</p>
 
         <form onSubmit={handleForgetPass}>
           <div className="mb-5">
@@ -61,7 +61,7 @@ const ForgotPassword = () => {
             type="submit"
             className="w-full bg-[#2e4a33] text-white py-3 rounded-lg font-semibold hover:bg-[#243c29] transition-all duration-300 shadow-md hover:shadow-lg"
           >
-            Send Reset Link
+            Send Reset Email
           </button>
         </form>
 

@@ -14,13 +14,7 @@ const GreenExperts = () => {
       specialization: "Indoor Plants & Aesthetic Gardening",
       icon: <FaLeaf className="text-green-600" size={22} />,
     },
-    {
-      name: "Saiful Islam",
-      image:
-        "https://images.unsplash.com/photo-1603415526960-f7e0328c63b1?auto=format&fit=crop&w=600&q=60",
-      specialization: "Succulent & Cactus Expert",
-      icon: <GiLeafSkeleton className="text-green-600" size={22} />,
-    },
+    
     {
       name: "Mahedi Hasan",
       image: expert2,
@@ -33,6 +27,13 @@ const GreenExperts = () => {
       specialization: "Organic Soil & Fertilizer Expert",
       icon: <GiOakLeaf className="text-green-600" size={22} />,
     },
+    {
+        name: "Saiful Islam",
+        image:
+          "https://images.unsplash.com/photo-1603415526960-f7e0328c63b1?auto=format&fit=crop&w=600&q=60",
+        specialization: "Succulent & Cactus Expert",
+        icon: <GiLeafSkeleton className="text-green-600" size={22} />,
+      }
   ];
 
   return (

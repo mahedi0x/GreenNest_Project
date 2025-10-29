@@ -11,7 +11,8 @@ const MyProfile = () => {
   };
 
   return (
-    <div className="relative w-full my-10 max-w-md mx-auto mt-20 bg-white rounded-2xl shadow-lg overflow-hidden">
+    <div className="mx-3">
+        <div className="relative w-full my-10 max-w-md mx-auto mt-20 bg-white rounded-2xl shadow-lg overflow-hidden">
       {/* Header background */}
       <div className="h-36 bg-[#e7ece7]"></div>
 
@@ -38,6 +39,7 @@ const MyProfile = () => {
           Update Profile
         </button>
       </div>
+    </div>
     </div>
   );
 };

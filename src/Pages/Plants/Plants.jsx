@@ -44,6 +44,8 @@ const Plants = () => {
                 data.map(plantData => <PlantCard plantData={plantData}></PlantCard>)
             }
         </div>
+
+        
      
       </div>
     );
