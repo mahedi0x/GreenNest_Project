@@ -3,13 +3,17 @@ import { FcGoogle } from 'react-icons/fc';
 import { IoEyeOff, IoEyeOutline } from 'react-icons/io5';
 import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../../Provider/AuthProvider/AuthProvider';
+import Swal from 'sweetalert2';
 
   
 const Register = () => {
     const {createUser, setUser, updateUser, createUserByGoogle, registerToast} = use(AuthContext);
     const [showPassword, setShowPassword] = useState(false);
 
+    const [password, setPassword] = useState("");
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
     const navigate = useNavigate();
+
   
 
     const handleRegisterWithEmailPassword = (e) => {
@@ -21,6 +25,14 @@ const Register = () => {
         const password = form.password.value;
 
         console.log(name, photo, email, password);
+        if (!passwordRegex.test(password)) {
+          Swal.fire({
+            icon: "error",
+            title: "Weak Password",
+            text: "Password must have at least one uppercase, one lowercase, and be 6+ characters long.",
+          });
+          return;
+        }
 
         createUser(email, password)
         .then((result) =>{
@@ -134,6 +146,8 @@ const Register = () => {
                   type={showPassword ? 'text' : 'password'}
                   id="password"
                   name='password'
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
                   required
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2e4a33] focus:border-transparent"
@@ -148,17 +162,11 @@ const Register = () => {
               </div>
             </div>
   
-            {/* Forgot Password Link */}
-            <div className="text-start mb-3">
-              <a href="#" className="text-sm text-[#3b5533] hover:underline">
-                Forgot Password?
-              </a>
-            </div>
   
             {/* Login Button */}
             <button
               type="submit"
-              className="w-full bg-[#2e4a33] text-white py-3 rounded-lg font-semibold hover:bg-[#243c29] transition-all"
+              className="w-full bg-[#2e4a33] text-white py-3 rounded-lg font-semibold hover:bg-[#243c29] transition-all mt-3"
             >
               Register
             </button>

@@ -3,9 +3,6 @@ import { GiPalmTree } from 'react-icons/gi';
 import { Link, NavLink } from 'react-router';
 import "./Navbar.css"
 import { AuthContext } from '../../Provider/AuthProvider/AuthProvider';
-// import userIcon from "../../assets/icon/user.json"
-import Lottie from 'lottie-react';
-import Swal from 'sweetalert2';
 
 const Navbar = () => {
   const {user, SignOutUser, logOutToast} = use(AuthContext)
@@ -24,11 +21,10 @@ const Navbar = () => {
 
 
   return (
-    <nav className="px-5 sticky top-0 py-1 bg-white/30 backdrop-blur-md rounded-lg text-white z-10">
+    <nav className="px-5 sticky top-0 bg-white/30 backdrop-blur-md rounded-lg text-white z-10">
       <div className="navbar max-w-9xl mx-auto">
-        {/* Left Section - Logo */}
+      
         <div className="navbar-start">
-          {/* Mobile Dropdown */}
           <div className="dropdown lg:hidden">
             <button tabIndex={0} role="button" className="btn btn-ghost text-[#2e4a33] btn-circle">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -81,30 +77,75 @@ const Navbar = () => {
 
         {/* Right Section - Buttons */}
         <div className="button navbar-end gap-3">
-          {/* <li> */}
-          {/* <NavLink to="/login" className="sign btn btn-outline md:px-10 border-green-700 text-green-800 hover:bg-[#2e4a33] hover:text-white">
-            Log In
-          </NavLink> */}
-          
 
-          <div className="tooltip tooltip-bottom" data-tip={user ? user.email : "Guest User"}>
-          {
-            user ? <img className="w-12 h-12 object-cover rounded-full border-2 border-black" src={user?.photoURL} alt="User Profile"/> : " "
-          }  
-         </div>
 
-          {
-            user ? 
-            <button onClick={handleSignOut} className='sign btn btn-outline md:px-5 border-green-700 text-green-800 hover:bg-red-400 hover:text-white'>LogOut</button>
-            : 
-            <div className="">
-              <Link to="/login" className='sign btn btn-outline md:px-10 border-green-700 text-green-800 hover:bg-[#2e4a33] hover:text-white cursor-pointer mx-3'>Login</Link>
-              <NavLink to="/register" className="sign btn btn-outline md:px-10 border-green-700 text-green-800 hover:bg-[#2e4a33] hover:text-white">
-              Sign Up
-            </NavLink>
-            </div>
-           }
-          {/* </li> */}
+
+ 
+   {   
+   user ? 
+
+   (<div className="dropdown dropdown-end px-1">
+    <div
+      tabIndex={0}
+      role="button"
+      className="tooltip tooltip-bottom" 
+      // data-tip={user.email } 
+    >
+      <div title={user.email } className=" rounded-full border-2 border-[#2e4a33]" >
+      
+        <img
+          className="w-12 h-12 object-cover rounded-full mx-auto border-[#2e4a33]"
+          src={user.photoURL || 'placeholder-avatar-url.png'} // Add a default/placeholder image URL
+          alt={`${user.displayName || 'User'}'s profile`}
+        />
+      </div>
+    </div>
+
+    {/* 3. The Dropdown Menu */}
+    <ul
+      tabIndex={0}
+      className="menu menu-sm dropdown-content z-[1] p-2 shadow bg-base-100 rounded-box w-62"
+    >
+      <li>
+        <span className="font-bold text-base  text-black">
+          {user.displayName || 'User'} 
+        </span>
+        <span className="font-bold text-base p-2 text-black">
+          {user.email || 'User'}
+        </span>
+      </li>
+      <div className="divider my-0"></div> 
+
+      {/* Logout Button/Item */}
+      <li>
+        <button
+          onClick={handleSignOut}
+          className="hover:bg-red-500 hover:text-white text-red-500 text-xl font-bold" 
+        >
+          Logout
+        </button>
+      </li>
+    </ul>
+   </div>) 
+
+   :
+
+   (<div className="flex space-x-3">
+    <Link
+      to="/login"
+      className="sign btn btn-outline md:px-10 border-green-700 text-green-800 hover:bg-[#2e4a33] hover:text-white cursor-pointer"
+    >
+      Login
+    </Link>
+    <NavLink
+      to="/register"
+      className="sign btn btn-outline md:px-10 border-green-700 text-green-800 hover:bg-[#2e4a33] hover:text-white"
+    >
+      Sign Up
+    </NavLink>
+  </div>
+)}
+         
           
         </div>
       </div>

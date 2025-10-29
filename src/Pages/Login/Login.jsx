@@ -4,7 +4,6 @@ import { IoEyeOff, IoEyeOutline } from 'react-icons/io5';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../../Provider/AuthProvider/AuthProvider';
 import { Bounce, toast, ToastContainer } from 'react-toastify';
-
   
 const Login = () => {
     const [showPassword, setShowPassword] = useState(false);
@@ -16,12 +15,16 @@ const Login = () => {
     const emailRef = useRef(null);
   
 
+  
+
     const handleLoginWithEmailPassword = (e) =>{
       e.preventDefault();
       const form = e.target;
       const email = form.email.value;
       const password = form.password.value;
       // console.log(email, password);
+
+
 
       signInUser(email,password)
       .then(result =>{
@@ -114,6 +117,7 @@ const Login = () => {
                   type={showPassword ? 'text' : 'password'}
                   id="password"
                   name='password'
+                  
                   placeholder="Enter your password"
                   required
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2e4a33] focus:border-transparent"

@@ -14,7 +14,7 @@ const HomeFourCard = () => {
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
                 
                 <div class="bg-[#c8d6d0] rounded-lg p-6 sm:p-8 flex items-center justify-around overflow-hidden">
-                    <img src={home1} alt="Natural Plants" class="w-40 md:w-60 sm:w-48 h-auto object-contain flex-shrink-0"/>
+                    <img src={home1} alt="Natural Plants" class="w-40 md:w-60 sm:w-48 h-auto object-contain "/>
                     <div class="text-left">
                         <p class="md:text-xl text-gray-600">Up to 50% Off</p>
                         <h3 class="text-2xl sm:text-2xl font-bold text-gray-900 my-2">Natural Plants</h3>
@@ -32,11 +32,11 @@ const HomeFourCard = () => {
                             SHOP NOW
                         </a>
                     </div>
-                    <img src={home2} alt="Shop Gifts" class="w-40 md:w-60 sm:w-48 h-auto object-contain flex-shrink-0"/>
+                    <img src={home2} alt="Shop Gifts" class="w-40 md:w-60 sm:w-48 h-auto object-contain "/>
                 </div>
 
                 <div class="bg-[#e5caca]  rounded-lg p-6 sm:p-8 flex items-center justify-around overflow-hidden">
-                    <img src={home3} alt="Garden Care" class="w-40 md:w-60  sm:w-48 h-auto object-contain flex-shrink-0"/>
+                    <img src={home3} alt="Garden Care" class="w-40 md:w-60  sm:w-48 h-auto object-contain "/>
                     <div class="text-start">
                         <p class="md:text-xl text-gray-600">Up to 50% Off</p>
                         <h3 class="text-xl sm:text-2xl font-bold text-gray-900 my-2">Garden Care</h3>
@@ -46,7 +46,7 @@ const HomeFourCard = () => {
                     </div>
                 </div>
 
-                <div class="bg-[#96d38c] rounded-lg p-6 sm:p-8 flex items-center justify-around overflow-hidden">
+                <div class="bg-[#aadea2] rounded-lg p-6 sm:p-8 flex items-center justify-around overflow-hidden">
                     <div class="text-left mr-4">
                         <p class="text-sm">
                             <span class=" text-white px-2 py-0.5 md:text-xl font-medium">Up to 50% Off</span>
@@ -58,7 +58,7 @@ const HomeFourCard = () => {
                             SHOP NOW
                         </a>
                     </div>
-                    <img src={home4} alt="Garden Accessories" class="w-40 md:w-60 sm:w-48 h-auto object-cover flex-shrink-0"/>
+                    <img src={home4} alt="Garden Accessories" class="w-40 md:w-60 sm:w-48 h-auto object-cover "/>
                 </div>
 
             </div>

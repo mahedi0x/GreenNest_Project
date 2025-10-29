@@ -1,11 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import React, { use, useEffect, useRef, useState } from 'react';
 import { FaShoppingCart, FaStar } from 'react-icons/fa';
 import { FaRegCircleCheck } from 'react-icons/fa6';
 import { useLoaderData, useParams } from 'react-router';
+import { AuthContext } from '../../Provider/AuthProvider/AuthProvider';
+import { Bounce, toast, ToastContainer } from 'react-toastify';
 const PlantDetails = () => {
+    const {BookConsultation} = use(AuthContext);
     const [plant, setPlant] = useState({});
     const data = useLoaderData();
     const {id} = useParams();
+    const nameRef = useRef(null);
 
     useEffect(() =>{
         const singlePlantInfo = data.find(plantInfo => plantInfo.plantId == id);
@@ -23,6 +27,19 @@ const PlantDetails = () => {
     // console.log(id);
     // console.log(plant);
 
+
+    const addToCart = () =>{
+        toast.success(`Add to Cart.. ${plantName}`);
+    }
+    const handleBookConsultation = (e) =>{
+        e.preventDefault();
+        const name = nameRef.current.value;
+        // console.log(name);
+        BookConsultation(name);
+        e.target.reset();
+    }
+
+
   
     return (
         <div className="max-w-5xl mx-auto bg-gray-50 p-6 rounded-2xl grid md:grid-cols-2 gap-8 shadow-sm my-20">
@@ -33,7 +50,9 @@ const PlantDetails = () => {
               alt={plantName}
               className="w-full h-fit object-cover rounded-xl"
             />
+          <ToastContainer  position="top-center" autoClose={5000} hideProgressBar={false} newestOnTop={false} closeOnClick={false} rtl={false} pauseOnFocusLoss draggable pauseOnHover theme="light" transition={Bounce} />
           </div>
+
     
           {/* Details Section */}
 
@@ -75,7 +94,7 @@ const PlantDetails = () => {
               <p className="text-3xl font-semibold text-gray-900">${price}.00</p>
               
 
-              <button className="flex w-[150px] items-center justify-center gap-2 bg-green-700 hover:bg-green-600 text-white font-semibold py-2 rounded-xl transition">
+              <button onClick={addToCart} className="flex w-[150px] items-center justify-center gap-2 bg-green-700 hover:bg-green-600 text-white font-semibold py-2 rounded-xl transition">
               <FaShoppingCart /> Add to Cart
             </button>
             </div>
@@ -89,15 +108,18 @@ const PlantDetails = () => {
               <h3 className="text-lg font-semibold text-gray-800 mb-4">
                 Book a Consultation
               </h3>
-              <form className="space-y-3">
+              <form onSubmit={handleBookConsultation} className="space-y-3">
                 <input
                   type="text"
+                  ref={nameRef}
                   placeholder="Your Name"
+                  required
                   className="w-full border border-gray-300 p-2 rounded-lg focus:ring-2 focus:ring-green-400 outline-none"
                 />
                 <input
                   type="email"
                   placeholder="Your Email"
+                  required
                   className="w-full border border-gray-300 p-2 rounded-lg focus:ring-2 focus:ring-green-400 outline-none"
                 />
                 <button

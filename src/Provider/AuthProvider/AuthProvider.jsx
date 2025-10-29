@@ -54,6 +54,8 @@ const AuthProvider = ({children}) => {
         }
     }, []);
 
+
+
     const loginToast = () =>{
         Swal.fire({
         title: "Login Successful!",
@@ -64,7 +66,7 @@ const AuthProvider = ({children}) => {
     };
     const registerToast = () =>{
         Swal.fire({
-        title: "Register Successfully Complete!",
+        title: "Successfully Registered!",
         text: `Thank You ! `,
         icon: "success",
         confirmButtonText: "Continue",
@@ -75,6 +77,14 @@ const AuthProvider = ({children}) => {
         Swal.fire({
         title: "Log Out Successful!",
         text: `Thank You!`,
+        icon: "success",
+        confirmButtonText: "Continue",
+        });
+    }
+    const BookConsultation = (name) =>{
+        Swal.fire({
+        title: "Successfully Booked!",
+        text: `Thank You, ${name} !`,
         icon: "success",
         confirmButtonText: "Continue",
         });
@@ -94,7 +104,8 @@ const AuthProvider = ({children}) => {
     setLoading,
     loginToast,
     registerToast,
-    logOutToast
+    logOutToast,
+    BookConsultation
    };
 
     return <AuthContext value={authData}>

@@ -12,6 +12,7 @@ const Home = () => {
     return (
         <div>
             <Carousel></Carousel>
+            <HomeFourCard></HomeFourCard>
             <PlantCareTips></PlantCareTips>
 
              <div className="text-center mt-10">
@@ -27,7 +28,7 @@ const Home = () => {
             </div>
 
             <HousePlant></HousePlant>
-            <HomeFourCard></HomeFourCard>
+            
         </div>
     );
 };
