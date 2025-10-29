@@ -1,5 +1,7 @@
 import React from "react";
 import housePlant from "../../assets/Images/housePlant.jpg";
+import { Link } from "react-router";
+import { FaLongArrowAltRight } from "react-icons/fa";
 
 const HousePlant = () => {
   return (
@@ -31,23 +33,10 @@ const HousePlant = () => {
               consectetuer adipiscing elit. Aenean commodo ligula eget dolor...
             </p>
             <div className="h-1 bg-gray-300 w-16 mb-8"></div>
-            <button className="flex items-center space-x-2 px-6 py-3 border bg-[#2e4a33] text-white font-bold rounded-md hover:bg-[#2e4a33] hover:text-white transition-colors duration-200">
+            <Link to="/plants" className="flex md:w-5/12 text-center justify-center items-center space-x-2 px-6 py-3 border bg-[#2e4a33] text-white font-bold rounded-md hover:bg-[#2e4a33] hover:text-white transition-colors duration-200">
               <span>SHOP NOW</span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-4 w-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M17 8l4 4m0 0l-4 4m4-4H3"
-                />
-              </svg>
-            </button>
+              <FaLongArrowAltRight />
+            </Link>
           </div>
         </div>
       </div>

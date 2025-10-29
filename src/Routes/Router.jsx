@@ -8,6 +8,7 @@ import Login from "../Pages/Login/Login";
 import Register from "../Pages/Register/Register";
 import PlantDetails from "../Components/PlantDetails/PlantDetails";
 import PrivateRoute from "../Provider/PrivateRoute/PrivateRoute";
+import UpdateProfile from "../Pages/UpdateProfile/UpdateProfile";
 
 const router = createBrowserRouter([
     {
@@ -36,6 +37,10 @@ const router = createBrowserRouter([
             {
                 path: "/myProfile",
                 Component: MyProfile
+            },
+            {
+                path: "/updateProfile",
+                Component: UpdateProfile
             },
             {
                 path: "/login",

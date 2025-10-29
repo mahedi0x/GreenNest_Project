@@ -107,10 +107,10 @@ const Navbar = () => {
       className="menu menu-sm dropdown-content z-[1] p-2 shadow bg-base-100 rounded-box w-62"
     >
       <li>
-        <span className="font-bold text-base  text-black">
+        <span className="font-semibold text-base  text-black">
           {user.displayName || 'User'} 
         </span>
-        <span className="font-bold text-base p-2 text-black">
+        <span className="font-semibold text-base p-2 text-black">
           {user.email || 'User'}
         </span>
       </li>
@@ -120,7 +120,7 @@ const Navbar = () => {
       <li>
         <button
           onClick={handleSignOut}
-          className="hover:bg-red-500 hover:text-white text-red-500 text-xl font-bold" 
+          className="hover:bg-red-500 hover:text-white text-center flex items-center justify-center text-red-500 text-xl font-semibold" 
         >
           Logout
         </button>
