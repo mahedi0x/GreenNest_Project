@@ -10,6 +10,9 @@ import PlantDetails from "../Components/PlantDetails/PlantDetails";
 import PrivateRoute from "../Provider/PrivateRoute/PrivateRoute";
 import UpdateProfile from "../Pages/UpdateProfile/UpdateProfile";
 import ForgotPassword from "../Components/ForgotPassword/ForgotPassword";
+import Support from "../Pages/Support/Support";
+import AboutUs from "../Pages/AboutUs/AboutUs";
+import ContactUs from "../Pages/ContactUs/ContactUs";
 
 const router = createBrowserRouter([
     {
@@ -29,15 +32,25 @@ const router = createBrowserRouter([
             {
                 path: "/plantDetails/:id",
                 element: 
-                <PrivateRoute>
                     <PlantDetails/>,
-                </PrivateRoute>,
                 loader: ()=> fetch("/plants.json"),
                 
             },
             {
                 path: "/myProfile",
                 Component: MyProfile
+            },
+            {
+                path: "/support",
+                Component: Support
+            },
+            {
+                path: "/aboutUs",
+                Component: AboutUs
+            },
+            {
+                path: "/contact",
+                Component: ContactUs
             },
             {
                 path: "/updateProfile",

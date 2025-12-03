@@ -172,9 +172,9 @@ const Register = () => {
   
           {/* "OR" Divider */}
           <div className="flex items-center justify-center my-4">
-            <span className="flex-grow border-t border-gray-300"></span>
+            <span className="grow border-t border-gray-300"></span>
             <span className="mx-4 text-xs font-medium text-gray-500">OR</span>
-            <span className="flex-grow border-t border-gray-300"></span>
+            <span className="grow border-t border-gray-300"></span>
           </div>
   
           {/* Google Sign-in Button */}

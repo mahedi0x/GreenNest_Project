@@ -23,9 +23,9 @@ const Home = () => {
                 <hr className='pt-5 text-gray-300 w-1/2 mx-auto mt-5 font-bold'/>
               </h2>
              </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 2xl:grid-cols-4 gap-10 pt-5 container mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 2xl:grid-cols-4 gap-10 pt-5 container mx-auto">
             {
-                data.slice(0,6).map(plantData => <PlantCard plantData={plantData}></PlantCard>)
+                data.slice(0,8).map(plantData => <PlantCard plantData={plantData}></PlantCard>)
             }
             </div>
             <div className="mx-3">

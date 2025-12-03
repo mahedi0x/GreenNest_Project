@@ -19,7 +19,7 @@ const Navbar = () => {
 
 
   return (
-    <nav className="md:px-5 sticky top-0 bg-white/30 backdrop-blur-md rounded-lg text-white z-10">
+    <nav className="md:px-5 sticky top-0 bg-white/30 backdrop-blur-md rounded-lg text-white z-10 ">
       <div className="navbar max-w-9xl mx-auto">
       
         <div className="navbar-start">
@@ -43,6 +43,17 @@ const Navbar = () => {
                   Plants
                 </NavLink>
               </li>
+             
+              <li>
+                <NavLink to="/support" className="font-semibold text-[#2e4a33] font-mono">
+                  Support
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/contact" className="font-semibold text-[#2e4a33] font-mono">
+                  Contact
+                </NavLink>
+              </li>
               <li>
                 <NavLink to="/myProfile" className="font-semibold text-[#2e4a33] font-mono">
                   My Profile
@@ -62,13 +73,23 @@ const Navbar = () => {
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1">
             <li>
-              <NavLink to="/" className='text-lg font-semibold mx-3 text-[#2e4a33] font-mono'>HOME</NavLink>
+              <NavLink to="/" className='text-lg  mx-3 text-[#2e4a33] font-mono'>HOME</NavLink>
             </li>
             <li>
-              <NavLink to="/plants" className='text-lg font-semibold mx-3 text-[#2e4a33] font-mono' >PLANTS</NavLink>
+              <NavLink to="/plants" className='text-lg  mx-3 text-[#2e4a33] font-mono' >PLANTS</NavLink>
             </li>
+              <li>
+                <NavLink to="/support" className="text-lg  text-[#2e4a33] font-mono">
+                  Support
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/contact" className="text-lg mx-3 text-[#2e4a33] font-mono">
+                  Contact
+                </NavLink>
+              </li>
             <li>
-              <NavLink to="/myProfile" className='text-lg font-semibold mx-3 text-[#2e4a33] font-mono'>PROFILE </NavLink>
+              <NavLink to="/myProfile" className='text-lg mx-3 text-[#2e4a33] font-mono'>PROFILE </NavLink>
             </li>
           </ul>
         </div>
@@ -124,6 +145,7 @@ const Navbar = () => {
         </button>
       </li>
     </ul>
+
    </div>) 
 
    :
@@ -146,6 +168,7 @@ const Navbar = () => {
          
           
         </div>
+        
       </div>
     </nav>
   );

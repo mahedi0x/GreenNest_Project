@@ -17,20 +17,20 @@ import { PiHandshakeFill } from 'react-icons/pi';
 
 const Carousel = () => {
   return (
-    <div className="relative bg-[#e7ece7] py-20 overflow-hidden 2xl:px-20">
+    <div className="relative bg-[#e7ece7] py-10 overflow-hidden 2xl:px-20 container mx-auto">
       <Swiper
-        spaceBetween={30}
-        centeredSlides={true}
-        effect={'fade'}
-        navigation={true}
-        pagination={{ clickable: true }}
-        autoplay={{
-          delay: 5000, // 3 seconds per slide
-          disableOnInteraction: false,
-        }}
-        modules={[EffectFade, Navigation, Pagination, Autoplay]}
-        className="mySwiper"
-        fadeEffect={{ crossFade: true }} // smooth fade transition
+         spaceBetween={30}
+         centeredSlides={true}
+         autoplay={{
+           delay: 5000,
+           disableOnInteraction: false,
+         }}
+         pagination={{
+           clickable: true,
+         }}
+         navigation={false}
+         modules={[Autoplay, Pagination, Navigation]}
+         className="mySwiper"// smooth fade transition
       >
         {/* ---------- SLIDE 1 ---------- */}
         <SwiperSlide>
@@ -51,7 +51,7 @@ const Carousel = () => {
               </p>
 
               {/* Feature Icons */}
-              <div className="flex flex-wrap gap-4 mb-8">
+              <div className="flex flex-wrap gap-4  mb-8 ">
                 <div className="bg-white flex shadow-md px-5 py-3 rounded-md text-center items-center justify-center">
                 <GiTakeMyMoney size={30} /> 
                   <p className="text-[#2e4a33] font-semibold mx-1">Special Price</p>
