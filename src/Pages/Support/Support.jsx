@@ -153,9 +153,9 @@ const HelpCenter = () => {
                     {quickLinks.map((link, index) => (
                         <div 
                             key={index} 
-                            className="bg-white p-6 rounded-xl shadow-lg border-t-4 border-transparent hover:border-green-500 transition duration-300 cursor-pointer transform hover:-translate-y-1"
+                            className="bg-white p-6 rounded-xl shadow-lg border-t-4 border-transparent hover:border-green-700 transition duration-300 cursor-pointer transform hover:-translate-y-1"
                         >
-                            <link.icon className={`w-8 h-8 mb-3 ${link.color}`} />
+                            <link.icon className={`w-12 h-12 mb-3 ${link.color}`} />
                             <h3 className="text-lg font-bold text-gray-900 mb-1">
                                 {link.title}
                             </h3>
@@ -184,7 +184,7 @@ const HelpCenter = () => {
                     {contactMethods.map((method, index) => (
                         <div 
                             key={index} 
-                            className="bg-white p-6 rounded-xl shadow-lg text-center border border-gray-100 transition duration-300 hover:shadow-xl hover:border-green-300 transform hover:scale-[1.01]"
+                            className="bg-white p-6 rounded-xl shadow-lg text-center border border-gray-100 transition duration-300 hover:shadow-xl hover:border-green-700 transform hover:scale-[1.01]"
                         >
                             <method.icon className="w-8 h-8 mx-auto text-gray-500 mb-3" />
                             <h3 className="text-xl font-bold text-gray-900 mb-1">

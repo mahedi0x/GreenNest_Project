@@ -6,17 +6,17 @@ const ContactPage = () => {
   const backgroundImageUrl = 'https://lh3.googleusercontent.com/aida-public/AB6AXuD-wGA0V1J54_kUA0yY0hx-ZuLYhFFXim74dnx9fBzg1c9sJQ36P_M-PVxw9cQ4nhtif_jhwCCsWBEanxqgEz4MLuuSemcUlHFN2iwOqyReSX9rEw3Mp4Wft8CZ5g3WzTrQnCjGyEgN54OxQQzD7rH-ge4OtWW0CA7GoiATIxnT8aYHWsJYmCiiaeqGSFpxDK8TiRsjkaCml_mB1lGRSFd9rreNujpgLca5xeTwu2u_vf8LHh4wUQk1Be7LYSe9q1rjoZk_m8JU_Gg';
 
   return (
-    <div className="bg-gray-50 min-h-screen font-sans">
+    <div className="bg-gray-50 px-2 font-sans">
 
       {/* Hero Section */}
-      <div className="relative h-[500px] md:h-[600px] lg:h-[400px] w-full overflow-hidden container mx-auto">
+      <div className="relative h-[400px] md:h-[400px] lg:h-[400px] w-full overflow-hidden container mx-auto mt-10 rounded-2xl ">
         <div 
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${backgroundImageUrl})` }}
         >
           <div className=" inset-10 bg-opacity-50"></div>
         </div>
-        <div className="relative z-10 flex flex-col justify-center items-center text-center h-full px-4">
+        <div className="relative z-10 flex flex-col justify-center items-center text-center h-full">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-4 tracking-tight animate-fadeIn">
             Get in Touch
           </h1>
@@ -27,7 +27,7 @@ const ContactPage = () => {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto py-16 px-2 sm:px-6 lg:px-2">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
 
           {/* Contact Form */}
@@ -63,7 +63,7 @@ const ContactPage = () => {
               />
               <button 
                 type="submit" 
-                className="w-full bg-lime-600 hover:bg-lime-700 text-white font-bold py-4 rounded-xl shadow-md transition duration-300"
+                className="w-full cursor-pointer bg-lime-600 hover:bg-lime-700 text-white font-bold py-4 rounded-xl shadow-md transition duration-300"
               >
                 Send Message
               </button>
@@ -71,7 +71,7 @@ const ContactPage = () => {
           </div>
 
           {/* Contact Details & Map */}
-          <div className="space-y-10">
+          <div className="space-y-10 px-4">
 
             <div>
               <h2 className="text-2xl font-bold text-gray-900 mb-6">Other Ways to Reach Us</h2>
@@ -82,7 +82,7 @@ const ContactPage = () => {
                   <FaLocationDot className="text-green-600 w-6 h-6 mt-1 flex-shrink-0" />
                   <div>
                     <h3 className="text-lg font-semibold text-gray-900">Our Store</h3>
-                    <p className="text-gray-700">123 GreenLeaf Lane, Bloomville, CA 90210</p>
+                    <p className="text-gray-700">123 GreenLeaf Lane, Sylhet, CA 90210</p>
                   </div>
                 </div>
 
@@ -122,9 +122,9 @@ const ContactPage = () => {
             <div>
               <h3 className="text-lg font-semibold text-gray-900 mb-3">Follow Us</h3>
               <div className="flex space-x-4">
-                <FaFacebook className="w-7 h-7 text-gray-600 hover:text-blue-600 transition duration-200 cursor-pointer" />
-                <FaTwitter className="w-7 h-7 text-gray-600 hover:text-blue-400 transition duration-200 cursor-pointer" />
-                <FaInstagram className="w-7 h-7 text-gray-600 hover:text-pink-500 transition duration-200 cursor-pointer" />
+                <FaFacebook className="w-7 h-7 text-blue-600 hover:text-blue-600 transition duration-200 cursor-pointer" />
+                <FaTwitter className="w-7 h-7 text-blue-300 hover:text-blue-400 transition duration-200 cursor-pointer" />
+                <FaInstagram className="w-7 h-7 text-pink-600 hover:text-pink-500 transition duration-200 cursor-pointer" />
               </div>
             </div>
 

@@ -13,6 +13,7 @@ import ForgotPassword from "../Components/ForgotPassword/ForgotPassword";
 import Support from "../Pages/Support/Support";
 import AboutUs from "../Pages/AboutUs/AboutUs";
 import ContactUs from "../Pages/ContactUs/ContactUs";
+import { Component } from "lucide-react";
 
 const router = createBrowserRouter([
     {
@@ -32,16 +33,21 @@ const router = createBrowserRouter([
             {
                 path: "/plantDetails/:id",
                 element: 
+                // <PrivateRoute>
                     <PlantDetails/>,
+                // </PrivateRoute>,
                 loader: ()=> fetch("/plants.json"),
                 
             },
             {
                 path: "/myProfile",
-                Component: MyProfile
+                element : <PrivateRoute>
+                    <MyProfile></MyProfile>
+                </PrivateRoute>
             },
             {
                 path: "/support",
+                
                 Component: Support
             },
             {
@@ -54,7 +60,9 @@ const router = createBrowserRouter([
             },
             {
                 path: "/updateProfile",
-                Component: UpdateProfile
+                Component: UpdateProfile,
+                
+               
             },
             {
                 path: "/login",

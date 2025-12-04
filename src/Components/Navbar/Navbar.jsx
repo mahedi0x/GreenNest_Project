@@ -73,10 +73,10 @@ const Navbar = () => {
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1">
             <li>
-              <NavLink to="/" className='text-lg  mx-3 text-[#2e4a33] font-mono'>HOME</NavLink>
+              <NavLink to="/" className='text-lg  mx-3 text-[#2e4a33] font-mono'>Home</NavLink>
             </li>
             <li>
-              <NavLink to="/plants" className='text-lg  mx-3 text-[#2e4a33] font-mono' >PLANTS</NavLink>
+              <NavLink to="/plants" className='text-lg  mx-3 text-[#2e4a33] font-mono' >Plants</NavLink>
             </li>
               <li>
                 <NavLink to="/support" className="text-lg  text-[#2e4a33] font-mono">
@@ -89,7 +89,7 @@ const Navbar = () => {
                 </NavLink>
               </li>
             <li>
-              <NavLink to="/myProfile" className='text-lg mx-3 text-[#2e4a33] font-mono'>PROFILE </NavLink>
+              <NavLink to="/myProfile" className='text-lg mx-3 text-[#2e4a33] font-mono'>Profile </NavLink>
             </li>
           </ul>
         </div>

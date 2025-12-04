@@ -1,4 +1,4 @@
-import { FaFacebookF, FaInstagram, FaYoutube, FaWhatsapp } from "react-icons/fa";
+import { FaFacebookF, FaInstagram, FaYoutube, FaWhatsapp, FaFacebook, FaTwitter } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { MdAccessTime, MdEmail, MdLocationOn } from "react-icons/md";
 import footerbg from '../../assets/Images/footerbg.webp';
@@ -66,14 +66,26 @@ const Footer = () => {
           </p>
           <h4 className="text-lg font-semibold mb-2">Office Location</h4>
           <p className="flex items-center gap-2 text-sm mb-3">
-            <MdLocationOn className="text-green-400 text-lg" /> 100 S Main St, New York, NY
+            <MdLocationOn className="text-green-400 text-lg" /> 100 S Main St, Sylhet, NY
           </p>
           <h4 className="text-lg font-semibold mb-2">Send a Message</h4>
-          <p className="flex items-center gap-2 text-sm">
+          <p className="flex items-center gap-2 text-sm mb-3">
             <MdEmail className="text-green-400 text-lg" /> contact@GreenNest.com
           </p>
+           {/* Social Icons */}
+                 
+           <div>
+                    
+                    <div className="flex space-x-4">
+                      <FaFacebook className="w-7 h-7 text-blue-600 hover:text-blue-600 transition duration-200 cursor-pointer" />
+                      <FaTwitter className="w-7 h-7 text-blue-300 hover:text-blue-400 transition duration-200 cursor-pointer" />
+                      <FaInstagram className="w-7 h-7 text-pink-600 hover:text-pink-500 transition duration-200 cursor-pointer" />
+                    </div>
+                  </div>
         </div>
       </div>
+      
+                 
 
       {/* Bottom line */}
       <div className="border-t border-gray-600 mt-10 pt-6 text-center text-sm text-gray-400">
